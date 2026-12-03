@@ -13,7 +13,7 @@
   "type": "module",
   "main": "bin/db-types.mjs",
   "dependencies": {
-    "@supabase/postgres-meta": "^0.100.1",
+    "@supabase/postgres-meta": "^1.1.0",
     "json-schema-to-typescript": "^16.0.0",
     "oxfmt": "^0.80.0"
   },
