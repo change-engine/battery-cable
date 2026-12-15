@@ -11,3 +11,4 @@ trustPolicyExclude:
   - "pino@9.14.0"
 ignoreScripts: true
 blockExoticSubdeps: true
+hoistPattern: []
