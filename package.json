@@ -8,7 +8,8 @@
     "url": "https://github.com/change-engine/battery-cable"
   },
   "bin": {
-    "db-types": "./bin/db-types.mjs"
+    "db-types": "./bin/db-types.mjs",
+    "rpc-types": "./bin/rpc-types.mjs"
   },
   "type": "module",
   "main": "bin/db-types.mjs",
