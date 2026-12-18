@@ -244,7 +244,12 @@ const ok = async (r) => {
 const pgMeta = new PostgresMeta({
   connectionString: process.env.DATABASE_URL ?? "postgres://postgres:postgres@0.0.0.0:54322",
 });
-const [schemas, tables, views, materializedViews, functions, types, allRelationships] =
+// The schemas Supabase's realtime and functions services create and fill as they start, rather than
+// battery's migrations. Left out, so the types are the same from a full local Supabase stack as from
+// battery's image alone.
+const SERVICE_SCHEMAS = new Set(["_realtime", "realtime", "supabase_functions"]);
+
+const [allSchemas, tables, views, materializedViews, functions, allTypes, allRelationships] =
   await Promise.all([
     ok(pgMeta.schemas.list()),
     ok(pgMeta.tables.list()),
@@ -259,6 +264,8 @@ const [schemas, tables, views, materializedViews, functions, types, allRelations
     ),
     ok(pgMeta.relationships.list()),
   ]);
+const schemas = allSchemas.filter(({ name }) => !SERVICE_SCHEMAS.has(name));
+const types = allTypes.filter(({ schema }) => !SERVICE_SCHEMAS.has(schema));
 
 // A view is given a copy of every foreign key into each key column it exposes, so one that shows a
 // parent's id gets every foreign key to that parent. Keep only the copies that reach the view
